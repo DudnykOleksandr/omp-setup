@@ -1,0 +1,60 @@
+{
+  "profiles": [
+    {
+      "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoExit -Command agy",
+      "guid": "{ee3303a6-24f9-462a-8c50-2fb1b81470a6}",
+      "hidden": false,
+      "name": "Antigravity",
+      "startingDirectory": "D:\\Repos\\Drones\\sym",
+      "colorScheme": "Antigravity Green"
+    }
+  ],
+  "schemes": [
+    {
+      "name": "Antigravity Green",
+      "background": "#0C0C0C",
+      "foreground": "#E8E8E8",
+      "cursorColor": "#FFFFFF",
+      "selectionBackground": "#FFFFFF",
+      "black": "#0C0C0C",
+      "red": "#F0606A",
+      "green": "#4EC96A",
+      "yellow": "#E5C07B",
+      "blue": "#4EC96A",
+      "purple": "#C678DD",
+      "cyan": "#56C8D8",
+      "white": "#E8E8E8",
+      "brightBlack": "#8A8A8A",
+      "brightRed": "#FF7A82",
+      "brightGreen": "#6EE08A",
+      "brightYellow": "#F5DDA0",
+      "brightBlue": "#6EE08A",
+      "brightPurple": "#D7A0F0",
+      "brightCyan": "#7FDDE8",
+      "brightWhite": "#FFFFFF"
+    },
+    {
+      "name": "Campbell Clear Blue",
+      "background": "#0C0C0C",
+      "foreground": "#CCCCCC",
+      "cursorColor": "#FFFFFF",
+      "selectionBackground": "#FFFFFF",
+      "black": "#0C0C0C",
+      "red": "#C50F1F",
+      "green": "#13A10E",
+      "yellow": "#C19C00",
+      "blue": "#3B8EEA",
+      "purple": "#881798",
+      "cyan": "#3A96DD",
+      "white": "#CCCCCC",
+      "brightBlack": "#767676",
+      "brightRed": "#E74856",
+      "brightGreen": "#16C60C",
+      "brightYellow": "#F9F1A5",
+      "brightBlue": "#5CA8FF",
+      "brightPurple": "#B4009E",
+      "brightCyan": "#61D6D6",
+      "brightWhite": "#F2F2F2"
+    }
+  ]
+}

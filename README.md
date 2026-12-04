@@ -17,6 +17,7 @@ Nothing here contains credentials. The Ollama skill reads `OLLAMA_API_KEY` / `OL
 | `extensions/codex-voice.ts` | `~/.omp/agent/extensions/` | speech-to-text through the ChatGPT/Codex subscription (provider `codex-voice/transcribe`) |
 | `skills/ollama-cloud-usage/SKILL.md` | `~/.omp/agent/skills/ollama-cloud-usage/` | skill: how to query Ollama Cloud quota without leaking the key |
 | `docs/compaction-and-model-switching.md` | — | why these settings exist, with measurements |
+| `antigravity/` | `~/.gemini/antigravity-cli/`, Windows Terminal | not omp: [Antigravity CLI](https://antigravity.google/docs/cli/reference/) (`agy`) status line and its terminal colors; `install.sh` does not touch it, see [Antigravity CLI](#antigravity-cli-not-omp) |
 
 Not included on purpose: `extensions/herdr-omp-agent-state.ts` (vendor-managed, overwritten on every herdr update).
 
@@ -138,3 +139,25 @@ Where it shows:
 - Why the footer row and not the status line: the built-in `usage` segment only renders percent windows (5h/1d/7d), and the `status` segment strips ANSI from extension statuses and paints them all in the accent color. The footer row (`statusLine.showHookStatus`, default `true`) keeps the colors.
 
 If the console layout changes, the footer shows `⏱ HR balance unavailable` in the error color and omp logs `HummingRelay balance request failed`; the parser is `parseOverview` in the extension.
+
+## Antigravity CLI (not omp)
+
+`antigravity/` holds the setup for Google's `agy`, kept here so it travels with the rest. `install.sh` ignores it.
+
+| File | Installs to | What it is |
+|---|---|---|
+| `antigravity/statusline.py` | `~/.gemini/antigravity-cli/statusline.py` | status line: context fill, session tokens in/out, and the Gemini and Claude (`3p`) subscription quota, each with its 5-hour and weekly bucket and reset timer |
+| `antigravity/settings.json` | `~/.gemini/antigravity-cli/settings.json` | runs the script under agy's built-in status line (`stack_with_default: true`) and keeps `colorScheme` at its default `terminal` |
+| `antigravity/windows-terminal.json` | Windows Terminal `settings.json` | `Antigravity` profile (starts `agy`) with scheme `Antigravity Green`: white text, green where agy draws ANSI blue; plus `Campbell Clear Blue`, Campbell with a readable blue, used as the default for all other profiles |
+
+Install on Windows (Git Bash):
+
+```sh
+cp antigravity/statusline.py antigravity/settings.json ~/.gemini/antigravity-cli/
+```
+
+`settings.json` calls `python C:/Users/lswan/...` by absolute path, because `~` may not be expanded when agy runs the command on Windows. Change the user name on another machine.
+
+`windows-terminal.json` uses the Windows Terminal [fragment](https://learn.microsoft.com/windows/terminal/json-fragment-extensions) shape (`profiles` + `schemes`). Either merge its entries into `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json` (and set `profiles.defaults.colorScheme` to `Campbell Clear Blue`), or drop it into `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\antigravity\` on a machine that does not have the profile yet. The profile starts in `D:\Repos\Drones\sym`; change `startingDirectory` to taste.
+
+agy exposes the subscription quota only as `remaining_fraction` and `reset_in_seconds` per bucket, so the status line shows percentages, not token counts; if a `remaining_amount` field appears it is printed too.
